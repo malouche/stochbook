@@ -1,0 +1,37 @@
+---
+title: "Chapter 4: First passage and absorption"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chapter 4: First passage and absorption}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(stochbook)
+```
+
+## The table method
+
+First visit to `R`, starting from `S`:
+
+```{r}
+first_passage_table(book_chains$visibility, "S", "R", 5)
+```
+
+## Mean time to reach a state
+
+```{r}
+first_step(book_chains$corridor, "C", "time")
+```
+
+## Dock or escalator
+
+Halls `C` and `I` of the cleaning robot are made absorbing.
+
+```{r}
+P <- book_chains$robot
+for (s in c("C", "I")) { P[s, ] <- 0; P[s, s] <- 1 }
+first_step(P, "I")
+```

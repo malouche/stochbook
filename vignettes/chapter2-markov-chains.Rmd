@@ -1,0 +1,40 @@
+---
+title: "Chapter 2: Markov chains"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chapter 2: Markov chains}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(stochbook)
+```
+
+A transition matrix is a matrix with named states. The book's examples are in `book_chains`.
+
+```{r}
+P <- book_chains$visibility
+P
+check_P(P)
+```
+
+## The distribution at time n
+
+Starting on a dusty day (`R`), one row per time:
+
+```{r}
+dist_at(P, "R", 2)
+```
+
+## One path, and many
+
+```{r}
+set.seed(1)
+sim_chain(P, "S", 10)
+
+last <- replicate(10000, sim_chain(P, "S", 2)[3])
+mean(last == "R")           # simulation
+dist_at(P, "S", 2)["2", "R"] # exact
+```

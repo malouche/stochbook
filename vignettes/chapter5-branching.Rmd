@@ -1,0 +1,35 @@
+---
+title: "Chapter 5: Branching processes"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chapter 5: Branching processes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(stochbook)
+```
+
+The offspring distribution is the vector `c(p0, p1, p2, ...)`.
+
+```{r}
+p <- c(0.25, 0.25, 0.5)
+set.seed(2)
+gw_path(1, p, 10)
+```
+
+## Simulation and theory
+
+```{r}
+set.seed(1)
+extinct_prob(2000, 1, p, 30)   # extinct by generation 30, simulated
+extinction_q(p)                # eventual extinction, exact
+```
+
+## The extinction ladder
+
+```{r}
+extinction_ladder(c(0.4, 0.1, 0.5), 8)
+```

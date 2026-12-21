@@ -1,0 +1,17 @@
+Package: stochbook
+Title: Teaching Tools for a First Course in Stochastic Processes
+Version: 0.3.0
+Authors@R: person("Dhafer", "Malouche", role = c("aut", "cre", "cph"),
+    email = "dhafer.malouche@qu.edu.qa")
+Description: Small functions to check transition matrices, simulate Markov
+    chains, Galton-Watson and Poisson processes, and compute extinction
+    probabilities and birth-death long-run shares. Companion to the book
+    'Stochastic Processes: A First Course in Discrete and Continuous Time'.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: graphics, grDevices, methods, stats
+Suggests: knitr, markovchain, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

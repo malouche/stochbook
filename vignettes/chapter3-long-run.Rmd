@@ -1,0 +1,44 @@
+---
+title: "Chapter 3: The long run"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chapter 3: The long run}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(stochbook)
+```
+
+## Balance equations
+
+```{r}
+balance_equations(book_chains$commute)
+```
+
+## Convergence
+
+The dashed lines are the stationary distribution.
+
+```{r}
+plot_long_run(book_chains$commute, "B", 30)
+```
+
+## The ergodic theorem
+
+Along one path, the share of time in each state settles at the same values.
+
+```{r}
+set.seed(1)
+plot_long_run(book_chains$commute, "B", 2000, type = "share")
+```
+
+## When there is no unique answer
+
+`book_chains$stray_cat` has two closed classes, so `balance_equations()` stops with an error:
+
+```{r}
+try(balance_equations(book_chains$stray_cat))
+```

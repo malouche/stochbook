@@ -1,0 +1,27 @@
+---
+title: "Chapter 1: Bayes' rule"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chapter 1: Bayes' rule}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(stochbook)
+```
+
+## A baggage scanner
+
+Two percent of cabin bags carry a forbidden item. The scanner raises an alarm for 90% of these bags and for 5% of the clean ones.
+
+```{r}
+bayes_table(c(item = 0.02, clean = 0.98), c(0.90, 0.05))
+```
+
+The total of the `joint` column is the probability of an alarm. Given an alarm, the probability of an item is only about 0.27.
+
+## Try it
+
+How does the answer change if 20% of the bags carry an item?

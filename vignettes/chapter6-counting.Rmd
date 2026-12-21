@@ -1,0 +1,47 @@
+---
+title: "Chapter 6: Counting, renewal and birth-death processes"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chapter 6: Counting, renewal and birth-death processes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(stochbook)
+```
+
+## A Poisson process
+
+```{r}
+set.seed(1)
+arrivals <- sim_poisson(rate = 4, t_max = 100)
+length(arrivals) / 100
+check_poisson(diff(c(0, arrivals)))
+```
+
+## A renewal process
+
+Dust storms with gaps uniform between 4 and 20 days:
+
+```{r}
+set.seed(312)
+storms <- sim_renewal(function(k) runif(k, 4, 20), t_max = 1200)
+check_poisson(diff(c(0, storms)))
+```
+
+The coefficient of variation is well below 1: these gaps are more regular than those of a Poisson process.
+
+## A birth-death chain
+
+The number of pumps out of service:
+
+```{r}
+lambda <- c(0.3, 0.2, 0.1)
+mu <- c(0.5, 0.5, 0.5)
+round(bd_stationary(lambda, mu), 4)
+set.seed(1)
+path <- sim_birth_death(lambda, mu, start = 0, t_max = 100)
+plot(path$time, path$state, type = "s", xlab = "day", ylab = "pumps down")
+```
